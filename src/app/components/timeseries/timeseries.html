@@ -1,0 +1,49 @@
+<div class="page">
+  <div class="header">
+    <button class="back-btn" (click)="back()">← Retour</button>
+    <h2>📅 Série Temporelle — CA Mensuel</h2>
+  </div>
+
+  <div class="content">
+    <div class="form-card">
+      <h3>Historique Mensuel ({{ history.length }} mois)</h3>
+      <div class="history-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>CA (TND)</th>
+              <th>Nb Commandes</th>
+              <th>Quantité</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let h of history">
+              <td>{{ h.Date }}</td>
+              <td>{{ h.CA_Mensuel | number }}</td>
+              <td>{{ h.Nb_Commandes }}</td>
+              <td>{{ h.Quantite_Mensuelle }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="info">ℹ️ Minimum 4 mois d'historique requis</p>
+      <button class="predict-btn" (click)="predict()" [disabled]="loading">
+        {{ loading ? 'Prévision...' : 'Prévoir le CA' }}
+      </button>
+    </div>
+
+    <div class="result-card" *ngIf="result">
+      <h3>Prévisions CA Mensuel</h3>
+      <div class="predictions-list">
+        <div class="prediction-item" *ngFor="let p of result.predictions">
+          <span class="pred-date">{{ p.date }}</span>
+          <span class="pred-value">{{ p.ca_predit | number:'1.0-0' }} TND</span>
+        </div>
+      </div>
+      <p class="duration">Temps : {{ result.duration_ms }} ms</p>
+    </div>
+
+    <div class="error" *ngIf="error">❌ {{ error }}</div>
+  </div>
+</div>

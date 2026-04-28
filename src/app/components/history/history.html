@@ -1,0 +1,33 @@
+<div class="page">
+  <div class="header">
+    <button class="back-btn" (click)="back()">← Retour</button>
+    <h2>📋 Historique des Prédictions</h2>
+  </div>
+
+  <div class="loading" *ngIf="loading">Chargement...</div>
+
+  <div class="empty" *ngIf="!loading && history.length === 0">
+    Aucune prédiction enregistrée.
+  </div>
+
+  <div class="table-container" *ngIf="!loading && history.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Modèle</th>
+          <th>Résultat</th>
+          <th>Durée</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let h of history">
+          <td>{{ modelIcon(h.model_type) }} {{ h.model_type }}</td>
+          <td><pre>{{ h.prediction | json }}</pre></td>
+          <td>{{ h.duration_ms }} ms</td>
+          <td>{{ h.created_at }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

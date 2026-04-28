@@ -1,0 +1,50 @@
+<div class="page">
+  <div class="header">
+    <button class="back-btn" (click)="back()">← Retour</button>
+    <h2>🎯 Classification — Fidélité Client</h2>
+  </div>
+
+  <div class="content">
+    <div class="form-card">
+      <h3>Données Client</h3>
+      <div class="form-grid">
+        <div class="field"><label>Type client</label>
+          <select [(ngModel)]="form.Type_client">
+            <option>Particulier</option><option>Entreprise</option>
+          </select></div>
+        <div class="field"><label>Ville</label>
+          <input [(ngModel)]="form.ville_client" /></div>
+        <div class="field"><label>Récence (jours)</label>
+          <input type="number" [(ngModel)]="form.recence_jours" /></div>
+        <div class="field"><label>Panier moyen</label>
+          <input type="number" [(ngModel)]="form.panier_moyen" /></div>
+        <div class="field"><label>Montant total</label>
+          <input type="number" [(ngModel)]="form.montant_total" /></div>
+        <div class="field"><label>Nb commandes B2C</label>
+          <input type="number" [(ngModel)]="form.nb_commandes_b2c" /></div>
+        <div class="field"><label>Nb factures B2B</label>
+          <input type="number" [(ngModel)]="form.nb_factures_b2b" /></div>
+        <div class="field"><label>CA saison haute</label>
+          <input type="number" [(ngModel)]="form.ca_saison_haute" /></div>
+        <div class="field"><label>Paiement dominant</label>
+          <input [(ngModel)]="form.paiement_dominant" /></div>
+        <div class="field"><label>Type vente dominant</label>
+          <input [(ngModel)]="form.type_vente_dominant" /></div>
+      </div>
+      <button class="predict-btn" (click)="predict()" [disabled]="loading">
+        {{ loading ? 'Prédiction...' : 'Prédire' }}
+      </button>
+    </div>
+
+    <div class="result-card" *ngIf="result">
+      <h3>Résultat</h3>
+      <div class="result-badge" [class.fidele]="result.predictions[0].prediction === 1">
+        {{ result.predictions[0].prediction === 1 ? '✅ Client Fidèle' : '❌ Non Fidèle' }}
+      </div>
+      <p class="proba">Probabilité : <strong>{{ (result.predictions[0].probabilite * 100).toFixed(1) }}%</strong></p>
+      <p class="duration">Temps : {{ result.duration_ms }} ms</p>
+    </div>
+
+    <div class="error" *ngIf="error">❌ {{ error }}</div>
+  </div>
+</div>

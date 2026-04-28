@@ -1,0 +1,57 @@
+<div class="page">
+  <div class="header">
+    <button class="back-btn" (click)="back()">← Retour</button>
+    <h2>🗂️ Clustering — Segmentation Client</h2>
+  </div>
+
+  <div class="content">
+    <div class="form-card">
+      <h3>Profil Client RFM</h3>
+      <div class="form-grid">
+        <div class="field"><label>Récence (jours)</label>
+          <input type="number" [(ngModel)]="form.Recency" /></div>
+        <div class="field"><label>Fréquence</label>
+          <input type="number" [(ngModel)]="form.Frequency" /></div>
+        <div class="field"><label>Montant total (TND)</label>
+          <input type="number" [(ngModel)]="form.Monetary" /></div>
+        <div class="field"><label>Panier moyen (TND)</label>
+          <input type="number" [(ngModel)]="form.Avg_Basket" /></div>
+        <div class="field"><label>Quantité totale</label>
+          <input type="number" [(ngModel)]="form.Total_Quantite" /></div>
+        <div class="field"><label>Nb produits</label>
+          <input type="number" [(ngModel)]="form.Nb_Produits" /></div>
+        <div class="field"><label>Total remise (TND)</label>
+          <input type="number" [(ngModel)]="form.Total_Remise" /></div>
+        <div class="field"><label>Total remboursement</label>
+          <input type="number" [(ngModel)]="form.Total_Remboursement" /></div>
+        <div class="field"><label>Nb ventes</label>
+          <input type="number" [(ngModel)]="form.Nb_Ventes" /></div>
+        <div class="field"><label>Taux remise</label>
+          <input type="number" step="0.01" [(ngModel)]="form.Taux_Remise" /></div>
+        <div class="field"><label>Est entreprise</label>
+          <select [(ngModel)]="form.Is_Entreprise">
+            <option [ngValue]="0">Non</option>
+            <option [ngValue]="1">Oui</option>
+          </select></div>
+      </div>
+      <button class="predict-btn" (click)="predict()" [disabled]="loading">
+        {{ loading ? 'Segmentation...' : 'Segmenter le client' }}
+      </button>
+    </div>
+
+    <div class="result-card" *ngIf="result">
+      <h3>Segment Identifié</h3>
+      <div class="segment-badge" [style.border-color]="getSegmentColor()" [style.background]="getSegmentColor() + '22'">
+        <div class="cluster-id" [style.color]="getSegmentColor()">
+          Cluster {{ result.predictions[0].Cluster_ID }}
+        </div>
+        <div class="segment-label" [style.color]="getSegmentColor()">
+          {{ result.predictions[0].Segment_Label }}
+        </div>
+      </div>
+      <p class="duration">Temps : {{ result.duration_ms }} ms</p>
+    </div>
+
+    <div class="error" *ngIf="error">❌ {{ error }}</div>
+  </div>
+</div>

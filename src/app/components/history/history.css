@@ -1,0 +1,11 @@
+.page { min-height: 100vh; background: #0f172a; color: white; padding: 24px; }
+.header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
+.back-btn { padding: 8px 16px; background: #374151; border: none; border-radius: 8px; color: white; cursor: pointer; }
+h2 { font-size: 1.4rem; margin: 0; }
+.loading, .empty { color: #a0aec0; text-align: center; padding: 40px; }
+.table-container { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { background: rgba(255,255,255,0.08); padding: 12px; text-align: left; color: #a0aec0; font-size: 0.85rem; }
+td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.85rem; }
+pre { margin: 0; font-size: 0.75rem; color: #a0aec0; }
+tr:hover td { background: rgba(255,255,255,0.03); }

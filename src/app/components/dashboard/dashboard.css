@@ -1,0 +1,25 @@
+.dashboard { min-height: 100vh; background: #0f172a; color: white; padding: 24px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+h1 { font-size: 1.6rem; }
+.welcome { color: #a0aec0; font-size: 0.9rem; display: block; }
+.logout-btn { padding: 8px 20px; background: #dc2626; border: none; border-radius: 8px; color: white; cursor: pointer; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.card {
+  background: rgba(255,255,255,0.05); border-radius: 12px; padding: 24px;
+  text-decoration: none; color: white; display: flex; align-items: center;
+  gap: 16px; transition: transform 0.2s, background 0.2s;
+}
+.card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.1); }
+.card-icon { font-size: 2.5rem; }
+h3 { margin: 0 0 4px; font-size: 1rem; }
+p { margin: 0; color: #a0aec0; font-size: 0.85rem; }
+
+.etl-section { margin-bottom: 28px; display: flex; align-items: center; gap: 16px; }
+.etl-btn {
+  padding: 12px 28px; background: #0f766e; border: none;
+  border-radius: 8px; color: white; font-size: 1rem;
+  cursor: pointer; transition: background 0.2s;
+}
+.etl-btn:hover { background: #0d9488; }
+.etl-btn:disabled { background: #6b7280; cursor: not-allowed; }
+.etl-status { color: #a0aec0; font-size: 0.9rem; }

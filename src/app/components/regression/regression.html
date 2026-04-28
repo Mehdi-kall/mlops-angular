@@ -1,0 +1,69 @@
+<div class="page">
+  <div class="header">
+    <button class="back-btn" (click)="back()">← Retour</button>
+    <h2>📈 Régression — Montant Commande B2C</h2>
+  </div>
+
+  <div class="content">
+    <div class="form-card">
+      <h3>Données Commande</h3>
+      <div class="form-grid">
+        <div class="field"><label>Type client</label>
+          <select [(ngModel)]="form.Type_client">
+            <option>Particulier</option><option>Entreprise</option>
+          </select></div>
+        <div class="field"><label>Ville</label>
+          <input [(ngModel)]="form.ville_client" /></div>
+        <div class="field"><label>Quantité totale</label>
+          <input type="number" [(ngModel)]="form.Quantite_totale" /></div>
+        <div class="field"><label>Prix unitaire moyen</label>
+          <input type="number" [(ngModel)]="form.Prix_Unite_moyen" /></div>
+        <div class="field"><label>Prix catalogue</label>
+          <input type="number" [(ngModel)]="form.prix_catalogue" /></div>
+        <div class="field"><label>Montant remise</label>
+          <input type="number" [(ngModel)]="form.Montant_Remise" /></div>
+        <div class="field"><label>Montant livraison</label>
+          <input type="number" [(ngModel)]="form.Montant_Livraison" /></div>
+        <div class="field"><label>Catégorie</label>
+          <input [(ngModel)]="form.categorie" /></div>
+        <div class="field"><label>Canal produit</label>
+          <input [(ngModel)]="form.canal_produit" /></div>
+        <div class="field"><label>Type paiement</label>
+          <input [(ngModel)]="form.type_paiement" /></div>
+        <div class="field"><label>Année</label>
+          <input type="number" [(ngModel)]="form.Annee" /></div>
+        <div class="field"><label>Mois</label>
+          <input type="number" [(ngModel)]="form.Mois" /></div>
+        <div class="field"><label>En promo</label>
+          <select [(ngModel)]="form.En_Promo">
+            <option [ngValue]="0">Non</option>
+            <option [ngValue]="1">Oui</option>
+          </select></div>
+        <div class="field"><label>Code promo</label>
+          <select [(ngModel)]="form.a_code_promo">
+            <option [ngValue]="0">Non</option>
+            <option [ngValue]="1">Oui</option>
+          </select></div>
+        <div class="field"><label>Saison haute</label>
+          <select [(ngModel)]="form.est_saison_haute">
+            <option [ngValue]="0">Non</option>
+            <option [ngValue]="1">Oui</option>
+          </select></div>
+      </div>
+      <button class="predict-btn" (click)="predict()" [disabled]="loading">
+        {{ loading ? 'Prédiction...' : 'Prédire le montant' }}
+      </button>
+    </div>
+
+    <div class="result-card" *ngIf="result">
+      <h3>Résultat</h3>
+      <div class="result-amount">
+        {{ result.predictions[0].montant_predit | number:'1.2-2' }} TND
+      </div>
+      <p class="label">Montant estimé de la commande</p>
+      <p class="duration">Temps : {{ result.duration_ms }} ms</p>
+    </div>
+
+    <div class="error" *ngIf="error">❌ {{ error }}</div>
+  </div>
+</div>

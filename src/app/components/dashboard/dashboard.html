@@ -1,0 +1,26 @@
+<div class="dashboard">
+  <header>
+    <div class="header-left">
+      <h1>🛍️ E-Commerce ML Dashboard</h1>
+      <span class="welcome">Bienvenue, {{ user?.username }}</span>
+    </div>
+    <button class="logout-btn" (click)="logout()">Déconnexion</button>
+  </header>
+
+  <div class="etl-section">
+    <button class="etl-btn" (click)="triggerETL()" [disabled]="etlLoading">
+      {{ etlLoading ? '⏳ Lancement ETL...' : '🔄 Lancer ETL Talend' }}
+    </button>
+    <span class="etl-status" *ngIf="etlStatus">{{ etlStatus }}</span>
+  </div>
+
+  <div class="cards-grid">
+    <a *ngFor="let m of models" [routerLink]="m.route" class="card" [style.border-top]="'4px solid ' + m.color">
+      <div class="card-icon">{{ m.icon }}</div>
+      <div class="card-info">
+        <h3>{{ m.title }}</h3>
+        <p>{{ m.subtitle }}</p>
+      </div>
+    </a>
+  </div>
+</div>
